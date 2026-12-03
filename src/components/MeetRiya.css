@@ -1,0 +1,49 @@
+/* Sumatran-cat style: one tinted world, giant pale poster type behind the character */
+.riya-sec { position: relative; background: var(--pink); color: var(--ink); padding: 110px 0 90px; overflow: hidden; }
+.riya-sec__poster { position: absolute; z-index: 0; inset: 9% 0 auto; display: flex; flex-direction: column; align-items: center; pointer-events: none;
+  font-family: var(--font-poster); font-size: clamp(90px, 15vw, 220px); line-height: .88; color: #f9a8c0; letter-spacing: .01em; user-select: none; }
+.riya-sec__room { position: relative; width: min(1100px, calc(100% - 32px)); height: clamp(520px, 62vw, 680px); margin: 0 auto;
+  background: var(--pink-soft); border-radius: 50% 50% 40px 40px / 40% 40% 40px 40px; }
+.riya-sec__floor { position: absolute; left: 6%; right: 6%; bottom: 9%; height: 4px; border-radius: 4px; background: #f3a9bf; }
+
+.riya-sec__char { position: absolute; left: 50%; bottom: 9%; translate: -50% 0; display: flex; flex-direction: column; align-items: center; z-index: 2; }
+.riya-sec__bubble { position: relative; width: min(380px, 78vw); padding: 18px 22px; margin-bottom: 14px; background: #fff; border-radius: 26px; box-shadow: var(--pop);
+  font-weight: 800; font-size: 18px; line-height: 1.4; min-height: 96px; }
+.riya-sec__bubble::after { content: ''; position: absolute; left: 50%; bottom: -12px; width: 26px; height: 26px; background: #fff; transform: translateX(-50%) rotate(45deg); border-radius: 4px; }
+.riya-sec__trait { display: inline-block; margin-bottom: 8px; padding: 4px 12px; border-radius: 999px; font-family: var(--font-display); font-size: 13px; font-weight: 800; text-transform: lowercase; }
+.caret { animation: blink 1s steps(1) infinite; color: var(--pink); }
+
+.obj { all: unset; position: absolute; z-index: 3; cursor: pointer; display: grid; place-items: center; }
+.obj:focus-visible { outline: 4px solid var(--grape); outline-offset: 6px; border-radius: 20px; }
+.obj__art { font-size: clamp(40px, 5vw, 64px); line-height: 1; }
+.obj__tick { position: absolute; top: -10px; right: -10px; width: 30px; height: 30px; border-radius: 50%; background: var(--leaf-deep); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 16px; }
+.obj.is-on { filter: drop-shadow(0 0 18px #fff); }
+.obj:not(.is-found) .obj__art { animation: bob 2.6s ease-in-out infinite; }
+
+.obj--frame { width: clamp(100px, 11vw, 140px); aspect-ratio: 1; background: #fff; border: 10px solid #c98a5e; border-radius: 14px; box-shadow: var(--pop-sm); }
+.obj--frame::before { content: ''; position: absolute; top: -34px; left: 50%; width: 2px; height: 30px; background: #8a5a3a; }
+.obj--shelf { padding: 6px 22px 10px; border-bottom: 14px solid #c98a5e; border-radius: 0 0 6px 6px; }
+.obj--shelf .obj__art { letter-spacing: 8px; }
+.obj--desk { width: clamp(150px, 17vw, 220px); padding: 14px 0 26px; background: linear-gradient(#c98a5e 0 0) bottom / 100% 16px no-repeat; }
+.obj--desk::before, .obj--desk::after { content: ''; position: absolute; bottom: -60px; width: 10px; height: 62px; background: #a86a3c; border-radius: 4px; }
+.obj--desk::before { left: 14px; } .obj--desk::after { right: 14px; }
+.obj--plant .obj__art { font-size: clamp(60px, 7vw, 96px); }
+.obj--balloon { width: 86px; height: 104px; border-radius: 50% 50% 46% 46%; background: var(--sun); box-shadow: inset -10px -12px 0 rgba(0,0,0,.08); }
+.obj--balloon::after { content: ''; position: absolute; top: 100%; left: 50%; width: 2px; height: 70px; background: #8a5a3a; }
+.obj--balloon .obj__art { font-size: 44px; }
+
+.riya-sec__foot { position: relative; text-align: center; margin-top: 40px; color: #fff; }
+.riya-sec__count { font-family: var(--font-display); font-weight: 800; font-size: 26px; }
+.riya-sec__friends { font-weight: 700; font-size: 19px; max-width: 52ch; margin: 8px auto 26px; }
+.riya-sec__ctas { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+
+@media (max-width: 760px) {
+  .riya-sec__room { height: 640px; border-radius: 160px 160px 30px 30px; }
+  .obj--frame { left: 5% !important; top: 6% !important; width: 84px; border-width: 7px; }
+  .obj--shelf { right: 4% !important; top: 8% !important; }
+  .obj--balloon { display: none; }
+  .obj--desk { width: 120px; left: 2% !important; bottom: 30% !important; }
+  .obj--desk::before, .obj--desk::after { display: none; }
+  .obj--plant { right: 3% !important; bottom: 30% !important; }
+  .riya-sec__char { bottom: 4%; }
+}

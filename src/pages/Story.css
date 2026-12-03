@@ -1,0 +1,54 @@
+.st { position: relative; padding: clamp(100px, 13vw, 170px) 0; overflow: hidden; }
+.st--sky { background: var(--sky); color: #fff; }
+.st--sun { background: var(--sun); }
+.st--leaf { background: var(--leaf); color: #fff; }
+.st--cream { background: var(--cream); }
+.st--grape { background: var(--grape); color: #fff; }
+.st--pink { background: var(--pink); color: #fff; }
+
+.st--hero { min-height: 100svh; display: flex; align-items: center; padding-top: 140px; }
+.st__mega { font-size: clamp(56px, 10vw, 156px); line-height: .9; letter-spacing: -0.05em; margin: 22px 0 26px; max-width: 11ch; position: relative; z-index: 2; }
+.st__mega span { display: block; }
+.st__lead { position: relative; z-index: 2; font-weight: 800; font-size: clamp(19px, 1.7vw, 24px); max-width: 34ch; }
+.st__globe { position: absolute; right: -8vw; top: 50%; translate: 0 -50%; width: min(52vw, 640px); aspect-ratio: 1; border-radius: 50%; overflow: hidden;
+  box-shadow: 0 0 0 16px rgba(255,255,255,.18), 0 0 120px rgba(255,255,255,.5); animation: floaty 6s ease-in-out infinite; }
+.st__globe-map { position: absolute; inset: 0; width: 200%; background: url('/tex/earth_atmos_2048.jpg') 0 0 / 50% 100% repeat-x; animation: globe-spin 40s linear infinite; }
+.st__globe-shine { position: absolute; inset: 0; border-radius: 50%; box-shadow: inset -40px -40px 80px rgba(0,0,30,.55), inset 14px 14px 40px rgba(200,230,255,.4); }
+@keyframes globe-spin { to { transform: translateX(-50%); } }
+
+.st__kicker { display: inline-block; font-family: var(--font-display); font-weight: 800; font-size: 15px; padding: 8px 16px; border-radius: 999px; background: rgba(255,255,255,.3); }
+.st--cream .st__kicker { background: #fff; box-shadow: var(--pop-sm); }
+.st__big { font-size: clamp(42px, 6vw, 88px); line-height: .95; letter-spacing: -0.045em; margin: 20px 0 22px; }
+.st__big span { display: inline-block; white-space: pre; }
+.st__big--center { text-align: center; }
+.st--cream .st__kicker { display: table; margin: 0 auto; }
+.st__p { font-weight: 700; font-size: clamp(18px, 1.5vw, 21px); max-width: 46ch; line-height: 1.5; }
+.st__p--center { margin: 0 auto; }
+
+.st__split { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 60px; align-items: center; }
+.st--leaf .st__split, .st--grape .st__split { grid-template-columns: 0.8fr 1.2fr; }
+.st__stat { background: #fff; color: var(--ink); border-radius: 40px; padding: 40px 34px; box-shadow: var(--pop); text-align: center; }
+.st__stat small { font-family: var(--font-display); font-weight: 800; font-size: 14px; color: var(--ink-soft); }
+.st__stat b { display: block; font-family: var(--font-display); font-weight: 800; font-size: clamp(40px, 4.6vw, 70px); letter-spacing: -0.04em; margin: 8px 0; font-variant-numeric: tabular-nums; }
+.st__stat span { font-weight: 800; }
+.st__stat--age b { font-size: clamp(80px, 9vw, 140px); color: var(--leaf-deep); }
+
+.st__duo { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 40px; }
+.st__card { background: var(--c); border-radius: 40px; padding: 40px; box-shadow: var(--pop); }
+.st__card span { font-size: 64px; display: block; animation: bob 3s ease-in-out infinite; }
+.st__card h3 { font-size: clamp(34px, 3.6vw, 52px); margin: 14px 0 10px; }
+.st__card p { font-weight: 700; font-size: 18px; }
+.st__card:last-child { color: #fff; }
+
+.st__year { font-family: var(--font-poster); font-size: clamp(120px, 20vw, 300px); line-height: .8; color: #a98cf7; }
+.st__quote { margin: 30px 0 0; padding: 26px 30px; background: rgba(255,255,255,.14); border-radius: 30px; font-family: var(--font-display); font-weight: 700; font-size: clamp(20px, 1.9vw, 26px); line-height: 1.35; }
+
+.st__mail { display: inline-block; margin: 36px 0 30px; font-family: var(--font-display); font-weight: 800; font-size: clamp(30px, 5vw, 64px); letter-spacing: -0.04em; color: #fff;
+  text-decoration: none; background: rgba(255,255,255,.18); padding: 10px 30px; border-radius: 999px; transition: transform .4s var(--ease-back), background .3s; }
+.st__mail:hover { transform: scale(1.05) rotate(-2deg); background: rgba(255,255,255,.3); }
+.st__ctas { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+
+@media (max-width: 900px) {
+  .st__split, .st--leaf .st__split, .st--grape .st__split, .st__duo { grid-template-columns: 1fr; gap: 36px; }
+  .st__globe { right: -30vw; width: 80vw; opacity: .5; }
+}

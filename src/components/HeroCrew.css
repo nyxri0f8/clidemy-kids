@@ -1,0 +1,22 @@
+.crew { position: absolute; z-index: 6; left: 0; right: 0; bottom: 0; height: 56vh; pointer-events: none; }
+body.crew-hover, body.crew-hover * { cursor: pointer; }
+
+.crew3d__bubble {
+  background: #fff; color: var(--ink); white-space: nowrap;
+  font-family: var(--font-display); font-weight: 800; font-size: 16px; letter-spacing: -0.01em;
+  padding: 11px 18px; border-radius: 20px; box-shadow: var(--pop-sm);
+  position: relative; transform-origin: 50% 120%;
+  opacity: 0; transform: scale(0.3) translateY(14px);
+  transition: opacity .2s, transform .45s var(--ease-back);
+}
+.crew3d__pin { position: absolute; left: 0; top: 0; pointer-events: none; will-change: transform; }
+.crew3d__pin.is-on .crew3d__bubble { opacity: 1; transform: scale(1) translateY(0); }
+.crew3d__bubble::after { content: ''; position: absolute; left: 50%; top: 100%; margin-left: -9px; border: 9px solid transparent; border-top-color: #fff; }
+
+@media (max-width: 700px) {
+  .crew { height: 44vh; }
+  .crew3d__bubble { font-size: 13px; padding: 8px 12px; }
+}
+
+.hero__crew { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
+

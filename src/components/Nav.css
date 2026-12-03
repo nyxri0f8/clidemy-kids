@@ -1,0 +1,48 @@
+/* Papumba-style: logo left, white pill of links in the middle, black CTA right */
+.nav {
+  position: fixed; top: 16px; left: 50%; z-index: 700;
+  width: min(1280px, calc(100% - 32px)); translate: -50% 0;
+  display: flex; align-items: center; gap: 16px;
+  transition: transform .5s var(--ease-back);
+  pointer-events: none;
+}
+.nav > * { pointer-events: auto; }
+.nav--hidden { transform: translateY(-150%); }
+.nav__logo { background: #fff; border-radius: 999px; padding: 6px 16px; box-shadow: var(--pop-sm); }
+.nav__logo img { height: 40px; width: auto; transition: transform .4s var(--ease-back); }
+.nav__logo:hover img { transform: rotate(-4deg) scale(1.06); }
+
+.nav__links { display: flex; gap: 2px; margin-inline: auto; padding: 6px; background: rgba(255,255,255,.94); backdrop-filter: blur(10px); border-radius: 999px; box-shadow: var(--pop-sm); }
+.nav__links a {
+  font-family: var(--font-display); font-weight: 700; font-size: 15px; text-decoration: none; letter-spacing: -0.01em;
+  padding: 10px 16px; border-radius: 999px;
+  transition: background .25s, color .25s, transform .35s var(--ease-back);
+}
+.nav__links a:hover { background: var(--c); transform: translateY(-2px); }
+
+.nav__end { display: flex; align-items: center; gap: 8px; }
+.nav__mute { width: 46px; height: 46px; border-radius: 50%; border: 0; background: #fff; font-size: 18px; cursor: pointer; box-shadow: var(--pop-sm);
+  transition: transform .35s var(--ease-back); }
+.nav__mute:hover { transform: scale(1.1) rotate(-8deg); }
+.nav__burger { display: none; width: 52px; height: 46px; border-radius: 999px; border: 0; background: var(--ink); cursor: pointer; padding: 0 15px; box-shadow: var(--pop-sm); }
+.nav__burger i { display: block; height: 3px; background: #fff; border-radius: 3px; margin: 4px 0; }
+
+.nav__sheet {
+  position: fixed; inset: 0; z-index: 690; background: var(--cream);
+  display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 100px 24px 40px;
+}
+.nav__sheet a {
+  display: flex; align-items: center; gap: 14px; text-decoration: none;
+  font-family: var(--font-display); font-weight: 800; font-size: 30px; letter-spacing: -0.03em;
+  padding: 16px 24px; border-radius: 26px; box-shadow: var(--pop-sm);
+}
+
+@media (max-width: 1080px) {
+  .nav__links { display: none; }
+  .nav__burger { display: block; }
+  .nav__end { margin-left: auto; }
+}
+@media (max-width: 520px) {
+  .nav__yt { display: none; }
+  .nav__logo img { height: 32px; }
+}

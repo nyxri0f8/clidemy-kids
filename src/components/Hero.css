@@ -1,0 +1,59 @@
+.hero { position: relative; }
+.hero__stage { position: relative; height: 100svh; min-height: 600px; overflow: hidden; color: #fff; }
+.hero__canvas { position: absolute; inset: 0; z-index: 2; }
+.hero__canvas canvas { touch-action: pan-y; }
+
+.hero__intro { position: absolute; z-index: 3; top: 15vh; left: 0; right: 0; text-align: center; pointer-events: none; }
+.hero__intro .btn { pointer-events: auto; }
+.hero__kicker { display: inline-block; font-family: var(--font-display); font-weight: 800; font-size: clamp(14px, 1.3vw, 19px);
+  padding: 7px 16px; border-radius: 999px; background: rgba(21, 74, 128, .28); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.hero__title { font-size: clamp(54px, 9.6vw, 150px); line-height: .9; letter-spacing: -0.05em; margin: 10px auto 26px; max-width: 12ch;
+  text-shadow: 0 2px 0 rgba(40, 120, 200, .35), 0 6px 28px rgba(22, 78, 140, .45); }
+.hero__title span { display: inline-block; margin: 0 .12em; }
+.hero__ctas { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+
+.hero__sky { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.hero__cloud { position: absolute; width: 190px; height: 58px; background: #fff; border-radius: 999px; opacity: .95; animation: drift linear infinite; }
+.hero__cloud::before, .hero__cloud::after { content: ''; position: absolute; background: #fff; border-radius: 999px 999px 0 0; }
+.hero__cloud::before { width: 80px; height: 60px; left: 30px; top: -34px; }
+.hero__cloud::after { width: 60px; height: 44px; left: 96px; top: -22px; }
+.hero__cloud.c1 { top: 12%; animation-duration: 70s; animation-delay: -20s; }
+.hero__cloud.c2 { top: 48%; animation-duration: 90s; animation-delay: -60s; transform: scale(.7); }
+.hero__cloud.c3 { top: 28%; animation-duration: 110s; animation-delay: -5s; }
+
+.hero__hills { position: absolute; z-index: 4; left: 0; right: 0; bottom: -2px; width: 100%; height: 34vh; pointer-events: none; }
+
+.hero__hint { position: absolute; z-index: 5; left: 50%; bottom: 5vh; translate: -50% 0; opacity: 0; display: flex; flex-direction: column; align-items: center; gap: 8px;
+  font-family: var(--font-display); font-weight: 700; }
+.hero__hint i { width: 26px; height: 40px; border: 3px solid #fff; border-radius: 20px; position: relative; }
+.hero__hint i::after { content: ''; position: absolute; left: 50%; top: 6px; width: 6px; height: 8px; margin-left: -3px; background: #fff; border-radius: 3px; animation: floaty 1.4s infinite; }
+
+.hero__step { position: absolute; z-index: 5; top: 50%; right: 6vw; translate: 0 -50%; width: min(440px, 88vw); opacity: 0; }
+.hero__step-num { display: inline-block; font-family: var(--font-display); font-weight: 800; font-size: 14px; padding: 6px 14px; border-radius: 999px; background: rgba(255,255,255,.28); }
+.hero__step h2 { font-size: clamp(48px, 6.5vw, 96px); line-height: .9; margin: 14px 0 16px; text-shadow: 0 8px 30px rgba(17,17,20,.12); }
+.hero__step p { font-weight: 800; font-size: 19px; line-height: 1.45; }
+.hero__step-ctas { margin-top: 22px; }
+/* card text colour per world for contrast */
+.hero__step--1 { color: var(--ink); }
+.hero__step--1 .hero__step-num { background: rgba(17,17,20,.08); }
+
+.hero__outro { position: absolute; z-index: 5; left: 0; right: 0; bottom: 12vh; text-align: center; opacity: 0; }
+.hero__outro h2 { font-size: clamp(44px, 6vw, 88px); }
+.hero__outro p { font-family: var(--font-display); font-weight: 700; font-size: 20px; margin-top: 8px; }
+
+/* phones + tablets: keep clouds out of the headline band and make them softer so white text never sits on white */
+@media (max-width: 1024px) {
+  .hero__cloud { opacity: .55; }
+  .hero__cloud.c1 { top: 60%; }
+  .hero__cloud.c2 { top: 70%; }
+  .hero__cloud.c3 { top: 52%; }
+  .hero__title { text-shadow: 0 2px 0 rgba(40, 120, 200, .45), 0 4px 22px rgba(22, 78, 140, .6); }
+}
+
+@media (max-width: 900px) {
+  .hero__intro { top: 13vh; padding: 0 16px; }
+  .hero__step { right: auto; left: 50%; top: auto; bottom: 5vh; translate: -50% 0; text-align: center; background: rgba(17,17,20,.18); backdrop-filter: blur(8px); padding: 20px; border-radius: 28px; color: #fff; }
+  .hero__step--1 { color: #fff; }
+  .hero__step p { font-size: 16px; }
+  .hero__step h2 { font-size: 44px; }
+}

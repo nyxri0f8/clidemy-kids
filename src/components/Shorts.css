@@ -1,0 +1,29 @@
+.shorts { background: repeating-linear-gradient(90deg, var(--sun) 0 90px, #ffcf3a 90px 180px); color: var(--ink); overflow: hidden; }
+.shorts .lead { color: var(--ink); }
+.shorts__title { margin: 18px 0 12px; }
+.shorts__stars span { position: absolute; color: #fff; font-size: 30px; top: calc(8% + var(--i) * 12%); left: calc(4% + var(--i) * 14%); animation: blink 2.4s infinite; animation-delay: calc(var(--i) * -0.35s); }
+.phones { display: flex; justify-content: center; gap: 0; margin: 60px auto 50px; padding: 0 20px; perspective: 1000px; }
+.phone-wrap { margin: 0 -14px; }
+.phone-wrap:hover { z-index: 5; }
+.phone {
+  all: unset; cursor: pointer; position: relative; display: block; width: clamp(150px, 15vw, 200px); aspect-ratio: 9 / 17;
+  border-radius: 30px; background: var(--ink); padding: 8px; overflow: hidden;
+  box-shadow: 0 30px 50px -20px rgba(17,17,20,.5); transform: rotateX(var(--rx, 0)) rotateY(var(--ry, 0)); transform-style: preserve-3d;
+  transition: transform .15s ease-out, scale .3s cubic-bezier(.34,1.56,.64,1);
+}
+.phone:hover { scale: 1.12; }
+.phone img { width: 100%; height: 100%; object-fit: cover; border-radius: 22px; transition: transform .5s; }
+.phone:hover img { transform: scale(1.15); }
+.phone__notch { position: absolute; z-index: 2; top: 12px; left: 50%; translate: -50% 0; width: 44px; height: 10px; border-radius: 10px; background: var(--ink); }
+.phone__play { position: absolute; top: 40%; left: 50%; translate: -50% -50%; width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center;
+  background: #fff; font-size: 20px; box-shadow: var(--pop-sm); transform: translateZ(40px); transition: scale .3s cubic-bezier(.34,1.56,.64,1); }
+.phone:hover .phone__play { scale: 1.25; }
+.phone__cap { position: absolute; left: 8px; right: 8px; bottom: 8px; padding: 10px; border-radius: 0 0 22px 22px; background: linear-gradient(transparent, rgba(30,42,74,.92) 40%); color: #fff; }
+.phone__cap b { display: block; font-family: var(--font-display); font-weight: 600; font-size: 16px; line-height: 1.15; }
+.phone__cap small { font-weight: 700; opacity: .85; }
+
+@media (max-width: 900px) {
+  .phones { overflow-x: auto; justify-content: flex-start; scroll-snap-type: x mandatory; padding-bottom: 30px; gap: 16px; }
+  .phone-wrap { margin: 0; scroll-snap-align: center; flex-shrink: 0; }
+  .phone { width: 180px; }
+}

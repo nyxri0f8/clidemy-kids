@@ -1,0 +1,116 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Nunito:wght@500;600;700;800&family=Anton&display=swap');
+
+:root {
+  /* Papumba-inspired palette: light grey base, solid colour blocks, near-black ink */
+  --cream: #f3f3f3;
+  --paper: #ffffff;
+  --ink: #111114;
+  --ink-soft: #55555f;
+  --sky: #73bcf3;
+  --sky-deep: #3d9be9;
+  --sky-soft: #e3f2fd;
+  --sun: #fdc412;
+  --sun-soft: #fff3c7;
+  --orange: #ff9c00;
+  --leaf: #9cd152;
+  --leaf-deep: #6cb52e;
+  --leaf-soft: #e9f6d8;
+  --coral: #f76e48;
+  --coral-soft: #ffe2d8;
+  --pink: #f67499;
+  --pink-soft: #ffd9e4;
+  --grape: #8f6bf2;
+  --grape-soft: #ece5ff;
+  --radius: 32px;
+  --line: 0px solid transparent;
+  --pop: 0 18px 40px -18px rgba(17, 17, 20, .28), 0 2px 6px rgba(17, 17, 20, .06);
+  --pop-sm: 0 10px 24px -12px rgba(17, 17, 20, .3);
+  --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-body: 'Nunito', system-ui, sans-serif;
+  --font-poster: 'Anton', 'Plus Jakarta Sans', sans-serif;
+  --ease-back: cubic-bezier(.34, 1.56, .64, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
+#root { overflow-x: clip; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.55;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 800; line-height: 1.02; margin: 0; letter-spacing: -0.035em; }
+p { margin: 0; }
+a { color: inherit; }
+img { max-width: 100%; display: block; }
+button { font: inherit; color: inherit; }
+::selection { background: var(--sun); color: var(--ink); }
+
+.wrap { width: min(1200px, 100% - 40px); margin-inline: auto; }
+.section { position: relative; padding: clamp(90px, 12vw, 160px) 0; }
+.center { text-align: center; }
+
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-display); font-weight: 700; font-size: 14px;
+  letter-spacing: 0.02em;
+  background: var(--paper); color: var(--ink); border-radius: 999px;
+  padding: 8px 16px; box-shadow: var(--pop-sm);
+}
+
+.title-xl { font-size: clamp(52px, 8.5vw, 128px); }
+.title-lg { font-size: clamp(40px, 6vw, 84px); }
+.title-md { font-size: clamp(24px, 2.6vw, 34px); }
+.lead { font-size: clamp(18px, 1.5vw, 21px); color: var(--ink-soft); font-weight: 700; }
+
+.btn {
+  --bg: var(--ink);
+  --fg: #fff;
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 58px; padding: 0 30px;
+  font-family: var(--font-display); font-weight: 800; font-size: 18px; letter-spacing: -0.01em;
+  text-decoration: none; cursor: pointer; border: 0;
+  background: var(--bg); color: var(--fg); border-radius: 999px;
+  box-shadow: var(--pop-sm);
+  transition: transform .35s var(--ease-back), box-shadow .35s;
+  white-space: nowrap;
+}
+.btn:hover { transform: translateY(-3px) scale(1.04); box-shadow: 0 18px 30px -14px rgba(17,17,20,.45); }
+.btn:active { transform: scale(.96); }
+.btn.white { --bg: #fff; --fg: var(--ink); }
+.btn.green { --bg: var(--leaf-deep); }
+.btn.blue { --bg: var(--sky-deep); }
+.btn.coral { --bg: var(--coral); }
+.btn.sun { --bg: var(--sun); --fg: var(--ink); }
+.btn.sm { min-height: 46px; font-size: 16px; padding: 0 22px; }
+
+.card { background: var(--paper); border-radius: var(--radius); box-shadow: var(--pop); }
+
+@keyframes wiggle { 0%,100%{transform:rotate(0)} 25%{transform:rotate(-6deg)} 75%{transform:rotate(6deg)} }
+@keyframes floaty { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-14px)} }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+@keyframes drift { from { transform: translateX(-30vw); } to { transform: translateX(130vw); } }
+@keyframes bob { 0%,100%{transform:translateY(0) rotate(-3deg)} 50%{transform:translateY(-10px) rotate(3deg)} }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+.wave { display: block; width: 100%; height: clamp(40px, 6vw, 90px); }
+
+:focus-visible { outline: 4px solid var(--grape); outline-offset: 3px; border-radius: 12px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body.has-cursor, body.has-cursor * { cursor: none !important; }
+}
